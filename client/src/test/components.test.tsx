@@ -80,7 +80,7 @@ describe('Avatar Component', () => {
   });
 
   it('renders initials fallback when src is missing', () => {
-    render(<Avatar name="Abebe Kebede" />);
-    expect(screen.getByText('AK')).toBeInTheDocument();
+    render(<Avatar name="Petros Sisay" />);
+    expect(screen.getByText('PS')).toBeInTheDocument();
   });
 });

@@ -34,14 +34,14 @@ Ethiopian higher education institutions graduate tens of thousands of STEM stude
 - **Needs:** Fast search with filters (by university level, required skills, work arrangement), bookmarking (`/saved`), a private application tracker (`/tracker`) with 7 status stages and notes, unique `@username`, and bilingual UI.
 - **Access Boundary:** Students cannot submit opportunities for publication or access moderation/admin features.
 
-### 2.2. The Opportunity Submitter (Designated Account via `SUBMITTER_EMAIL`)
+### 2.2. The Opportunity Submitter (Designated Account: `petrossisay7164@gmail.com`)
 - **Role:** `submitter`
 - **Goals:** Reach qualified Ethiopian STEM talent for hackathons, internships, or fellowships.
 - **Pain Points:** Overwhelmed with unqualified applicants or lacking a dedicated platform beyond social media.
 - **Needs:** Structured submission form (`/submit`) requiring verification URLs, eligibility requirements, and deadlines; tracking own submissions (`/submission-status`); editing existing submissions with automatic re-verification queuing (`PUT /api/v1/opportunities/:id`).
 - **Access Boundary:** Submitters cannot self-approve, self-verify, or publish opportunities directly. Submissions and material edits require administrative review. Submitters cannot use the student Application Tracker or "Apply Now" workflow.
 
-### 2.3. The Platform Administrator (Designated Account via `ADMIN_EMAIL`)
+### 2.3. The Platform Administrator (Designated Account: `petrossisay1646@gmail.com`)
 - **Role:** `admin`
 - **Goals:** Maintain high trust, data integrity, and strict verification standards on TemariHub.
 - **Needs:** Dedicated moderation queue (`/admin`, `/moderation`), verification queue (`/admin/opportunities/verification-queue`) with evidence recording (`POST /admin/opportunities/:id/verify`), trusted source management (`/sources`), user report resolution, and immutable audit logs (`/admin/audit-logs`).
@@ -71,8 +71,8 @@ Ethiopian higher education institutions graduate tens of thousands of STEM stude
 - **FR-AUTH-01 (Google-Only Authentication):** Authentication is performed exclusively via Google Identity Services (GIS). The frontend receives an ID token and submits it to `POST /api/v1/auth/google`.
 - **FR-AUTH-02 (Token Verification):** The backend validates the Google ID token against `GOOGLE_CLIENT_ID` using `google-auth-library`. User records are matched or created via verified `googleId` and email.
 - **FR-AUTH-03 (Role Assignment & Non-Escalation):** Designated emails automatically receive their authorized roles:
-  - `ADMIN_EMAIL` -> `admin`
-  - `SUBMITTER_EMAIL` -> `submitter`
+  - `petrossisay1646@gmail.com` -> `admin`
+  - `petrossisay7164@gmail.com` -> `submitter`
   - All other users register as `student`. Public role escalation requests are strictly rejected.
 - **FR-AUTH-04 (Legacy Auth Deprecation):** Legacy password-based endpoints (`/api/v1/auth/login` and `/api/v1/auth/register`) return HTTP 403 Forbidden with a clear deprecation message directing users to Google sign-in.
 - **FR-AUTH-05 (Session & Cookie Security):** Sessions are stored server-side in MongoDB via `connect-mongo`. Cookies are configured with `HttpOnly`, `SameSite: 'none'` (cross-origin production) or `SameSite: 'lax'`, and `Secure: true` in production. Session IDs are regenerated upon sign-in.

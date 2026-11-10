@@ -311,7 +311,7 @@ export const SettingsPage: React.FC = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Abebe Kebede"
+                placeholder="e.g. Petros Sisay"
                 className="w-full text-xs rounded-xl border border-slate-300 p-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
@@ -328,7 +328,7 @@ export const SettingsPage: React.FC = () => {
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''))}
-                  placeholder="e.g. abebe_astu"
+                  placeholder="e.g. petros_astu"
                   maxLength={30}
                   className="w-full text-xs rounded-xl border border-slate-300 p-3 pl-9 text-slate-800 font-mono focus:outline-none focus:ring-2 focus:ring-brand-500"
                 />

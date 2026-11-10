@@ -4,8 +4,8 @@
 **Production Web Client:** [https://temari-hub.vercel.app](https://temari-hub.vercel.app/)  
 **Production API Server:** [https://temarihub-api.onrender.com](https://temarihub-api.onrender.com/)  
 **GitHub Repository:** [https://github.com/petersisay/TemariHub](https://github.com/petersisay/TemariHub) (Branch: `main`)  
-**Designated Admin Account:** Configured via `ADMIN_EMAIL` (default: `admin@temarihub.et`)  
-**Designated Submitter Account:** Configured via `SUBMITTER_EMAIL` (default: `submitter@temarihub.et`)  
+**Designated Admin Account:** `petrossisay1646@gmail.com`  
+**Designated Submitter Account:** `petrossisay7164@gmail.com`  
 
 ---
 
@@ -46,7 +46,7 @@ Local automated testing confirmed **125 tests passing** (109 backend + 16 fronte
 
 - **Configuration:** Google Identity Services client ID configured uniformly across frontend (`VITE_GOOGLE_CLIENT_ID`) and backend (`GOOGLE_CLIENT_ID`).
 - **Token Verification:** Cryptographically verified on server using `google-auth-library` (`OAuth2Client.verifyIdToken`).
-- **Role Assignment:** Automatically assigns `admin` role to `ADMIN_EMAIL` and `submitter` role to `SUBMITTER_EMAIL`; all other users authenticate as `student`.
+- **Role Assignment:** Automatically assigns `admin` role to `petrossisay1646@gmail.com` and `submitter` role to `petrossisay7164@gmail.com`; all other users authenticate as `student`.
 - **Race Condition & Account Linking:** Idempotent recovery for concurrent sign-in requests matching by `googleId` or verified primary email.
 - **Decommissioning Legacy Auth:** Legacy email/password endpoints `/api/v1/auth/login` and `/api/v1/auth/register` return `403 Forbidden`. Legacy input fields and demo role buttons removed from UI.
 
