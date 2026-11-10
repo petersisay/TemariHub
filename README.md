@@ -45,7 +45,7 @@ TemariHub features a modernized, production-grade visual identity and motion exp
 - **Centralized Opportunity Discovery:** Verified listings with direct official application links, original source links, deadlines, and eligibility requirements.
 - **Trusted Source Monitoring (12 Institutions):** Continuous discovery across verified Ethiopian and international platforms (ASTU, AAU, DAAD, Mastercard Foundation, GSoC, MLH, UNICEF, UNDP, Safaricom, EAII, Ethiopian Airlines, Gebeya) with SSRF defenses. Discovered items enter `PENDING_REVIEW` & `draft`; never auto-published without admin review.
 - **Google-Only One-Click Authentication:** Safe, streamlined authentication via Google Identity Services (GIS) with server-side ID token verification and HttpOnly session cookies.
-- **Strict Three-Role System:** Rigorous permission boundaries separating **Students**, **Opportunity Submitters** (`petrossisay7164@gmail.com`), and **Platform Administrators** (`petrossisay1646@gmail.com`).
+- **Strict Three-Role System:** Rigorous permission boundaries separating **Students**, **Opportunity Submitters** (configured via `SUBMITTER_EMAIL`), and **Platform Administrators** (configured via `ADMIN_EMAIL`).
 - **Student Application Tracker:** Monitor applications across 7 structured stages (*Interested*, *Preparing*, *Applied*, *Interview*, *Accepted*, *Rejected*, *Withdrawn*) with private notes and deadline reminders.
 - **Profile & Custom Avatar Management:** Unique `@username` validation, unified profile editing, and client-side square WebP image cropping with Google photo fallback.
 - **Submitter Editing & Re-Verification:** Submitters can track and edit their listings; material modifications automatically trigger status resets to `draft` and `PENDING_REVIEW` for mandatory administrative re-verification.
@@ -109,8 +109,8 @@ cp .env.example .env
 | `SESSION_COOKIE_NAME` | `temarihub_sid` | Optional | Cookie name for session identifier |
 | `SESSION_COOKIE_SAME_SITE` | `lax` | `none` (Production cross-origin) | SameSite cookie policy |
 | `GOOGLE_CLIENT_ID` | *(None)* | **Required** | Google OAuth 2.0 Web Client ID |
-| `ADMIN_EMAIL` | `petrossisay1646@gmail.com` | **Required** | Designated administrator email |
-| `SUBMITTER_EMAIL` | `petrossisay7164@gmail.com` | **Required** | Designated opportunity submitter email |
+| `ADMIN_EMAIL` | `admin@temarihub.et` | **Required** | Designated administrator email (configured via environment) |
+| `SUBMITTER_EMAIL` | `submitter@temarihub.et` | **Required** | Designated opportunity submitter email (configured via environment) |
 | `ENABLE_SOURCE_MONITORING`| `true` | Optional | Enables automated discovery from 12 trusted sources |
 
 Frontend build variables (`client/.env`):
@@ -211,7 +211,7 @@ Frontend build variables (`client/.env`):
 - [x] **Data Architecture:** 10 Mongoose schemas created with indexes, unique constraints, and timestamps (`User`, `StudentProfile`, `Organization`, `Opportunity`, `TrustedSource`, `SavedOpportunity`, `ApplicationTracker`, `Notification`, `OpportunityReport`, `AuditLog`)
 - [x] **Self-Healing Database:** Startup hook in `server.ts` safely inspects and drops obsolete indexes (such as `sessionTokenHash_1`)
 - [x] **Google-Only Authentication:** Cryptographic ID token verification via `google-auth-library` and retirement of password authentication
-- [x] **Strict 3-Role System:** Enforced roles for `student`, designated `submitter` (`petrossisay7164@gmail.com`), and designated `admin` (`petrossisay1646@gmail.com`)
+- [x] **Strict 3-Role System:** Enforced roles for `student`, designated `submitter` (configured via `SUBMITTER_EMAIL`), and designated `admin` (configured via `ADMIN_EMAIL`)
 - [x] **Trusted Source Monitoring:** 12 verified institutions monitored with SSRF defenses; discovered listings ingested in `PENDING_REVIEW` & `draft`
 - [x] **Opportunity Verification Workflow:** Dedicated verification queue (`/admin/opportunities/verification-queue`) with recorded evidence
 - [x] **Submitter Lifecycle & Editing:** Submitter editing via `PUT /api/v1/opportunities/:id` with automatic re-verification reset

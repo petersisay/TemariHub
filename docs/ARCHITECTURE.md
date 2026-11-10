@@ -216,7 +216,7 @@ The `SourceMonitorService` automates candidate announcement discovery across 12 
 
 ## 5. Security & Access Control Matrix
 
-| Feature / Resource | Public (Unauthenticated) | Student | Submitter (`petrossisay7164@...`) | Admin (`petrossisay1646@...`) |
+| Feature / Resource | Public (Unauthenticated) | Student | Submitter (`SUBMITTER_EMAIL`) | Admin (`ADMIN_EMAIL`) |
 |---|---|---|---|---|
 | **View Verified Opportunities** | Read Only (`published` & `VERIFIED`) | Read Only | Read Only | Full Access |
 | **View Unverified / Draft Listings** | Forbidden | Forbidden | Read (Own Listings Only) | Full Access |

@@ -48,7 +48,7 @@ TemariHub uses Google-Only authentication. Before deploying the frontend or back
 3. Configure the **OAuth Consent Screen**:
    - User Type: **External**
    - App Name: `TemariHub (ተማሪሀብ)`
-   - User Support & Developer Contact Email: `petrossisay1646@gmail.com`
+   - User Support & Developer Contact Email: `admin@temarihub.et` (or your platform administrative email)
    - Scopes: `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile`
 4. Create **OAuth 2.0 Client IDs**:
    - Application Type: **Web application**
@@ -107,8 +107,8 @@ TemariHub uses Google-Only authentication. Before deploying the frontend or back
 | `SESSION_COOKIE_NAME` | `temarihub_sid` | Cookie name |
 | `SESSION_COOKIE_SAME_SITE` | `none` | Required for cross-domain cookie transmission (Vercel <-> Render) |
 | `GOOGLE_CLIENT_ID` | `xxxxxxxxxxxx.apps.googleusercontent.com` | Google OAuth Client ID |
-| `ADMIN_EMAIL` | `petrossisay1646@gmail.com` | Designated administrator email |
-| `SUBMITTER_EMAIL` | `petrossisay7164@gmail.com` | Designated opportunity submitter email |
+| `ADMIN_EMAIL` | `admin@temarihub.et` | Designated administrator email |
+| `SUBMITTER_EMAIL` | `submitter@temarihub.et` | Designated opportunity submitter email |
 | `ENABLE_SOURCE_MONITORING`| `true` | Enables background checks for 12 trusted sources |
 | `SOURCE_MONITOR_INTERVAL_HOURS`| `6` | Automated discovery interval |
 
@@ -154,13 +154,13 @@ TemariHub uses Google-Only authentication. Before deploying the frontend or back
 TemariHub automatically assigns roles upon Google sign-in without manual CLI password seeding:
 
 1. **Administrator Access (`admin`):**
-   - Sign in using `petrossisay1646@gmail.com`.
+   - Sign in using the Google account matching `ADMIN_EMAIL`.
    - The backend recognizes the email and grants `admin` role automatically.
    - Access the Admin Dashboard at `https://temari-hub.vercel.app/admin`.
    - Review pending submissions in `/admin/opportunities/verification-queue`.
    - Monitor the 12 candidate sources at `/sources`.
 2. **Submitter Access (`submitter`):**
-   - Sign in using `petrossisay7164@gmail.com`.
+   - Sign in using the Google account matching `SUBMITTER_EMAIL`.
    - The backend grants `submitter` role automatically.
    - Submit new opportunities at `/submit`.
    - Track submission status and edit listings at `/submission-status`.
@@ -174,7 +174,7 @@ TemariHub automatically assigns roles upon Google sign-in without manual CLI pas
 
 - [ ] **HTTPS & Domains:** `https://temari-hub.vercel.app` loads cleanly with modern brand assets.
 - [ ] **Google Sign-In:** One-click Google Identity Services button functions without popup blocker warnings.
-- [ ] **Role Assignment:** `petrossisay1646@gmail.com` logs in as Admin; `petrossisay7164@gmail.com` logs in as Submitter.
+- [ ] **Role Assignment:** Configured admin logs in as Admin; configured submitter logs in as Submitter.
 - [ ] **Cross-Domain Cookies:** `temarihub_sid` session cookie is stored with `SameSite: none` and `Secure`.
 - [ ] **Public Opportunities Feed:** Returns only verified (`VERIFIED`), published listings.
 - [ ] **Submission & Re-Verification:** Submitter can edit listings via `PUT /api/v1/opportunities/:id`; edits reset status to `draft` and `PENDING_REVIEW`.

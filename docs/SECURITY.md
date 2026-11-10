@@ -14,7 +14,7 @@
 |---|---|---|
 | **Google ID Token Forgery** | Account takeover or identity spoofing | Cryptographic verification of token signature, expiration, and audience (`GOOGLE_CLIENT_ID`) via `google-auth-library`. Raw tokens are never trusted without signature verification. |
 | **Credential Stuffing & Password Leaks** | Account compromise | **Password authentication retired**: All users authenticate through Google Identity Services (GIS). Legacy `/register` and `/login` endpoints return HTTP 403 Forbidden. |
-| **Privilege Escalation** | Unauthorized elevation to `admin` or `submitter` | Server-enforced role boundary: Only pre-authorized designated emails (`petrossisay1646@gmail.com` for admin, `petrossisay7164@gmail.com` for submitter) receive elevated roles. All other registrations default to `student`. Public role override attempts are ignored or rejected. |
+| **Privilege Escalation** | Unauthorized elevation to `admin` or `submitter` | Server-enforced role boundary: Only pre-authorized designated emails (`ADMIN_EMAIL` for admin, `SUBMITTER_EMAIL` for submitter) receive elevated roles. All other registrations default to `student`. Public role override attempts are ignored or rejected. |
 | **Server-Side Request Forgery (SSRF)** | Internal network reconnaissance, AWS/GCP metadata exposure via crawler | Strict protocol enforcement (HTTPS only), hostname resolution checks, and blacklisting of loopback (`127.0.0.1`, `localhost`), link-local metadata endpoints (`169.254.169.254`), and private RFC 1918 CIDR blocks (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) in `SourceMonitorService`. |
 | **Listing Tampering / Scam Infiltration** | Fake opportunities, phishing links | Submissions enter `draft` and `PENDING_REVIEW`. Material edits by submitters reset listings to `draft` and `PENDING_REVIEW` for mandatory administrative re-verification. Opportunities are only published when verified by an administrator with recorded evidence. |
 | **Cross-Site Scripting (XSS)** | Session hijacking, client manipulation | `HttpOnly` session cookies (inaccessible to client JavaScript), React auto-escaping, and strict Helmet Content-Security-Policy headers. |
@@ -41,8 +41,8 @@ TemariHub employs a **Google-First / Google-Only identity architecture**:
 4. **Identity & Role Binding:**
    - The user's subject identifier (`sub`) is saved to `googleId`.
    - Verified email determines role assignment:
-     - `petrossisay1646@gmail.com` -> `admin`
-     - `petrossisay7164@gmail.com` -> `submitter`
+     - `ADMIN_EMAIL` -> `admin`
+     - `SUBMITTER_EMAIL` -> `submitter`
      - All other accounts -> `student`
 5. **Session Regeneration:** The previous session is destroyed, and a fresh server session is established via `req.session.regenerate()`, preventing session fixation attacks.
 
@@ -64,7 +64,7 @@ In production mode, `SESSION_SECRET` must be a cryptographically secure random s
 
 The application enforces a rigid 3-role permission matrix:
 
-| Feature / Domain | Student | Submitter (`petrossisay7164@...`) | Admin (`petrossisay1646@...`) |
+| Feature / Domain | Student | Submitter (`SUBMITTER_EMAIL`) | Admin (`ADMIN_EMAIL`) |
 |---|---|---|---|
 | **Opportunity Discovery (Verified)** | Allowed (Read) | Allowed (Read) | Allowed (Full Access) |
 | **Apply Now Workflow** | **Allowed** | **Forbidden** (Role Boundary) | **Forbidden** (Role Boundary) |

@@ -32,9 +32,9 @@ describe('Google Authentication Upgrade Tests', () => {
         return {
           getPayload: () => ({
             sub: 'google_sub_admin_99999',
-            email: 'petrossisay1646@gmail.com',
+            email: env.ADMIN_EMAIL,
             email_verified: true,
-            name: 'Petros Sisay Admin',
+            name: 'Platform Admin',
             picture: 'https://lh3.googleusercontent.com/avatar/admin.png',
           }),
         };
@@ -43,9 +43,9 @@ describe('Google Authentication Upgrade Tests', () => {
         return {
           getPayload: () => ({
             sub: 'google_sub_submitter_77777',
-            email: 'petrossisay7164@gmail.com',
+            email: env.SUBMITTER_EMAIL,
             email_verified: true,
-            name: 'Petros Sisay Submitter',
+            name: 'Opportunity Submitter',
             picture: 'https://lh3.googleusercontent.com/avatar/submitter.png',
           }),
         };
@@ -155,11 +155,11 @@ describe('Google Authentication Upgrade Tests', () => {
         .send({ idToken: 'VALID_ADMIN_TOKEN' });
 
       expect(res.status).toBe(201);
-      expect(res.body.data.user.email).toBe('petrossisay1646@gmail.com');
+      expect(res.body.data.user.email).toBe(env.ADMIN_EMAIL);
       expect(res.body.data.user.role).toBe('admin');
 
       // Verify Audit Log was generated for admin provisioning
-      const dbAdmin = await User.findOne({ email: 'petrossisay1646@gmail.com' });
+      const dbAdmin = await User.findOne({ email: env.ADMIN_EMAIL });
       expect(dbAdmin?.role).toBe('admin');
       const audit = await AuditLog.findOne({ targetId: dbAdmin?._id, action: 'admin_provisioned' });
       expect(audit).toBeDefined();
@@ -172,7 +172,7 @@ describe('Google Authentication Upgrade Tests', () => {
         .send({ idToken: 'VALID_SUBMITTER_TOKEN' });
 
       expect(res.status).toBe(201);
-      expect(res.body.data.user.email).toBe('petrossisay7164@gmail.com');
+      expect(res.body.data.user.email).toBe(env.SUBMITTER_EMAIL);
       expect(res.body.data.user.role).toBe('submitter');
     });
 
@@ -219,7 +219,7 @@ describe('Google Authentication Upgrade Tests', () => {
       // Pre-existing local user
       const existingUser = await User.create({
         name: 'Existing Local Submitter',
-        email: 'petrossisay7164@gmail.com',
+        email: env.SUBMITTER_EMAIL,
         role: 'student',
         passwordHash: 'hashed_password_for_local_account',
         isVerified: true,
@@ -402,15 +402,15 @@ describe('Google Authentication Upgrade Tests', () => {
         .set(CSRF_HEADER)
         .set('Cookie', adminCookie)
         .send({
-          name: 'Petros Administrator',
-          username: 'petros_admin',
+          name: 'Platform Administrator',
+          username: 'admin_test_user',
           bio: 'Platform maintainer and moderation lead.',
           institution: 'TemariHub Operations',
         });
 
       expect(updateAdmin.status).toBe(200);
       expect(updateAdmin.body.data.user.role).toBe('admin');
-      expect(updateAdmin.body.data.user.username).toBe('petros_admin');
+      expect(updateAdmin.body.data.user.username).toBe('admin_test_user');
     });
   });
 });

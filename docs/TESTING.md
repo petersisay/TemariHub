@@ -31,7 +31,7 @@ TemariHub implements a multi-tiered test strategy to guarantee data integrity, c
 
 | Suite File | Tests | Focus Area & Verified Invariants |
 |---|---|---|
-| `googleAuth.test.ts` | 16 | Google ID token verification via `google-auth-library`, audience matching, designated email role assignment (`petrossisay1646@gmail.com` as admin, `petrossisay7164@gmail.com` as submitter), session regeneration, and public role escalation refusal. |
+| `googleAuth.test.ts` | 16 | Google ID token verification via `google-auth-library`, audience matching, designated email role assignment (`ADMIN_EMAIL` as admin, `SUBMITTER_EMAIL` as submitter), session regeneration, and public role escalation refusal. |
 | `verifiedSources.test.ts` | 11 | 12 trusted source discovery, SSRF protections (blocking loopback `127.0.0.1`, private RFC 1918 CIDR blocks, and cloud metadata `169.254.169.254`), and invariant that discovered announcements enter `PENDING_REVIEW` & `draft`. |
 | `avatar.test.ts` | 10 | Avatar upload validation, file size limits (5MB), MIME type checking, square WebP image normalization, custom avatar deletion, and Google photo fallback across all 3 user roles. |
 | `auth.test.ts` | 11 | Session creation, cookie attributes (`HttpOnly`, `SameSite`, `Secure`), session invalidation on logout, `/api/v1/auth/me` user payload sanitization, and 403 retirement responses for legacy password routes. |

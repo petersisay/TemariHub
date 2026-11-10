@@ -16,6 +16,7 @@ import {
   setGoogleOAuthClientForTesting,
   resetGoogleOAuthClient,
 } from '../src/modules/auth/googleAuth.service.js';
+import { env } from '../src/config/env.js';
 
 describe('Verified Opportunities, Trusted Sources & Continuous Updates Tests', () => {
   const CSRF_HEADER = { 'X-Requested-With': 'XMLHttpRequest' };
@@ -33,9 +34,9 @@ describe('Verified Opportunities, Trusted Sources & Continuous Updates Tests', (
           return {
             getPayload: () => ({
               sub: 'google_sub_admin_99999',
-              email: 'petrossisay1646@gmail.com',
+              email: env.ADMIN_EMAIL,
               email_verified: true,
-              name: 'Petros Sisay Admin',
+              name: 'Platform Admin',
             }),
           };
         }
@@ -59,7 +60,7 @@ describe('Verified Opportunities, Trusted Sources & Continuous Updates Tests', (
       .set(CSRF_HEADER)
       .send({ idToken: 'VALID_ADMIN_TOKEN' });
     adminCookie = adminLogin.headers['set-cookie']?.[0] || '';
-    adminUser = await User.findOne({ email: 'petrossisay1646@gmail.com' });
+    adminUser = await User.findOne({ email: env.ADMIN_EMAIL });
 
     // 2. Create Student
     const studentLogin = await request(app)

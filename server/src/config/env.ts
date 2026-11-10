@@ -57,8 +57,8 @@ export function createEnvSchema() {
       INITIAL_ADMIN_PASSWORD: z.string().min(8).optional().or(z.literal('')),
       INITIAL_ADMIN_NAME: z.string().min(2).optional().or(z.literal('')),
       GOOGLE_CLIENT_ID: z.string().optional(),
-      ADMIN_EMAIL: z.string().email().default('petrossisay1646@gmail.com'),
-      SUBMITTER_EMAIL: z.string().email().default('petrossisay7164@gmail.com'),
+      ADMIN_EMAIL: z.string().email().default('admin@temarihub.et'),
+      SUBMITTER_EMAIL: z.string().email().default('submitter@temarihub.et'),
       REQUIRE_UNIVERSITY_EMAIL: z
         .string()
         .default('false')

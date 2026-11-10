@@ -56,8 +56,8 @@
 - **Behavior:**
   - Validates cryptographic signature against Google certificates via `google-auth-library`.
   - Designated accounts automatically receive their authorized roles:
-    - `petrossisay1646@gmail.com` -> `admin`
-    - `petrossisay7164@gmail.com` -> `submitter`
+    - `ADMIN_EMAIL` -> `admin`
+    - `SUBMITTER_EMAIL` -> `submitter`
     - All other users register as `student`. Public role escalation requests are strictly rejected.
   - Generates a new server session in MongoDB, invalidating any existing session to prevent session fixation.
   - Sets secure `HttpOnly` cookie (`temarihub_sid`).
@@ -166,7 +166,7 @@
 
 ### 4.3. Submit New Opportunity
 - **Endpoint:** `POST /api/v1/opportunities/submit` (or `POST /api/v1/opportunities`)
-- **Access:** Submitter (`petrossisay7164@gmail.com`) or Admin (`petrossisay1646@gmail.com`)
+- **Access:** Submitter (configured via `SUBMITTER_EMAIL`) or Admin (configured via `ADMIN_EMAIL`)
 - **Request Body:**
 ```json
 {
@@ -302,7 +302,7 @@
 
 ## 8. Admin Moderation & Verification (`/api/v1/admin`)
 
-*All admin endpoints strictly require authenticated user with `role: 'admin'` (`petrossisay1646@gmail.com`).*
+*All admin endpoints strictly require authenticated user with `role: 'admin'` (configured via `ADMIN_EMAIL`).*
 
 ### 8.1. Verification Queue
 - **Endpoint:** `GET /api/v1/admin/opportunities/verification-queue`
