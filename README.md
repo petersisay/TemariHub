@@ -218,7 +218,7 @@ Frontend build variables (`client/.env`):
 - [x] **Student Management:** 7-stage application tracking with private notes and duplicate-protected bookmarks (`/saved`)
 - [x] **User Profiles & Avatars:** Unique `@username` validation, unified profile editing, and client-side square WebP image cropping with Google photo fallback
 - [x] **Bilingual Support:** Dynamic English (default) and Amharic UI with persistent preferences
-- [x] **Automated Testing:** 125 total passing tests (109 backend integration/security tests across 12 suites + 16 frontend tests across 3 suites)
+- <!--[x] **Automated Testing:** 125 total passing tests (109 backend integration/security tests across 12 suites + 16 frontend tests across 3 suites)-->
 
 ---
 
